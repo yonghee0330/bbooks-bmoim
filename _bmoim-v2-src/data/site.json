@@ -8,15 +8,16 @@
   "apiUrl": "",
   "kakaoJsKey": "",
   "month": {
-    "key": "2026-11",
-    "title": "11-12월 비모임",
-    "period": "11-12월",
-    "sub": "단풍처럼 천천히 물들어가는 계절, 책과 함께",
-    "desc": "부천 원미동 비북스에서 열리는 11–12월 모임과 행사를 한 칸의 서가처럼 모았어요.",
+    "key": "2026-12",
+    "title": "12월 비모임",
+    "period": "12월",
+    "sub": "한 해의 끝, 책과 함께 따뜻하게",
+    "desc": "부천 원미동 비북스에서 열리는 12월 모임과 행사를 한 칸의 서가처럼 모았어요.",
     "heroImage": "october_hero_fall_bleed.jpg",
     "calendarMonths": [
       "2026-11",
-      "2026-12"
+      "2026-12",
+      "2027-01"
     ]
   },
   "images": {
@@ -105,7 +106,7 @@
   "sheet": {
     "_readme": "build.py --sheet 로 만들면 기존 Apps Script(webapp.gs)와 구글 시트에 그대로 연결됩니다. 신청번호·알림톡 등 v2 전용 기능은 새 백엔드 연결 전까지 꺼집니다.",
     "apiUrl": "https://script.google.com/macros/s/AKfycbx7-YcNCpiwlEsIMBTvWAReULt_bNTZgLV908XNsBqv-bnurJZ5u-6sg32MgQIHWZW6HQ/exec",
-    "month": "11월",
+    "month": "12월",
     "countMonths": [
       "10월",
       "11월",
