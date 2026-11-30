@@ -299,7 +299,7 @@
     {
       "slug": "dongseo-classic-2611",
       "kind": "moim",
-      "status": "open",
+      "status": "hidden",
       "title": "클래식 음악 감상 모임",
       "short": "클래식 감상",
       "oneLiner": "피아니스트의 연주와 해설로 만나는 차이코프스키",
@@ -1215,7 +1215,7 @@
     {
       "slug": "modada-music-2612",
       "kind": "moim",
-      "status": "open",
+      "status": "hidden",
       "title": "모두다 음악",
       "short": "모두다 음악",
       "oneLiner": "그림책 읽고 음악 들으며, 감정을 몸으로 표현해요",
