@@ -1381,6 +1381,88 @@
         "max": 5
       },
       "posterTemp": true
+    },
+    {
+      "slug": "daon-xmas-tea-2612",
+      "kind": "moim",
+      "status": "open",
+      "title": "나는 특별해! 크리스마스 티파티",
+      "short": "크리스마스 티파티",
+      "oneLiner": "I Am Special! 그림책과 차로 떠나는 90분의 크리스마스 여정",
+      "tags": [
+        "어린이",
+        "언어",
+        "음악·차"
+      ],
+      "audience": "5–7세 · 부모 분리 수업",
+      "host": {
+        "name": "다온 글방",
+        "insta": "daon_gulbang",
+        "bio": "책과 차의 조합을 제안하는 사람"
+      },
+      "poster": "daon_xmas_tea_dec2026.jpg",
+      "summary": "키즈 티북 살롱. 그림책 《크리스마스트리가 되고 싶은 브로콜리》와 함께하는 크리스마스 티파티. 12/20(일) 13:00–14:30, 5–7세.",
+      "body": [
+        "그림책 《크리스마스트리가 되고 싶은 브로콜리》와 함께하는 90분의 특별한 여정에 초대해요.",
+        "그림책 스토리텔링 → 자연스럽게 배우는 영어 표현 → 나만의 티 블렌딩 & 미니 브로콜리 만들기 순으로 진행해요.",
+        "5–7세 대상이고, 수업은 부모님과 분리해서 진행돼요."
+      ],
+      "highlights": [
+        {
+          "label": "함께 읽는 그림책",
+          "value": "크리스마스트리가 되고 싶은 브로콜리"
+        },
+        {
+          "label": "구성",
+          "value": "스토리텔링 · 영어 표현 · 티 블렌딩 & 미니 브로콜리 만들기"
+        },
+        {
+          "label": "참가비",
+          "value": "35,000원 (정가 45,000원 · 연말 1만원 할인)"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "1220",
+          "dates": [
+            {
+              "start": "2026-12-20T13:00",
+              "end": "2026-12-20T14:30",
+              "space": "세미나실"
+            }
+          ],
+          "capacity": 6,
+          "price": 35000,
+          "sheetSession": "12월20일"
+        }
+      ],
+      "materials": true,
+      "priceNote": "정가 45,000원 · 연말 1만원 할인 적용가",
+      "nameLabel": "입금자 이름 (보호자)",
+      "applyFields": [
+        {
+          "id": "childName",
+          "label": "아이 이름",
+          "required": true,
+          "placeholder": "예) 김하늘"
+        },
+        {
+          "id": "childAge",
+          "label": "아이 나이",
+          "required": true,
+          "placeholder": "예) 6세 · 만 5세"
+        }
+      ],
+      "applyFieldsNote": "아이 이름과 나이는 활동 준비에 써요. 참가비는 아이 한 명당이에요. 아이가 여러 명이면 인원을 고르고 아이마다 적어 주세요.",
+      "applyCount": {
+        "label": "참가 아이 수",
+        "max": 3
+      },
+      "contact": "문의: 인스타그램 @daon_gulbang",
+      "sheetName": "나는 특별해! 크리스마스 티파티",
+      "sheetMonths": [
+        "12월"
+      ]
     }
   ],
   "_sheetFields": "sheetName / sheetSession / sheetNote = 기존 구글 시트(모임신청 C·D·H열)에 들어가는 값. 기존 신청 인원 집계와 호스트 현황이 이 이름으로 이어집니다."
