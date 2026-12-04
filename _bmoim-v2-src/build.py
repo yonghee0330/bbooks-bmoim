@@ -738,6 +738,8 @@ def books_section(it, rel):
             '</div></li>')
     note = f'<p class="bk-note muted small">{esc(it["bookNote"])}</p>' if it.get('bookNote') else ''
     sub = '<p class="muted small bk-order">출간 연도 기준 최근 작부터 모았어요. 신청할 때 원하는 책을 함께 고를 수 있어요.</p>' if it.get('booksTitle') else ''
+    if it.get('booksClosed'):  # 도서 신청만 마감 (모임 신청은 그대로)
+        sub = f'<p class="bk-order bk-closed"><b>도서 신청은 마감됐어요.</b> {esc(it.get("booksClosedNote") or "")}</p>'
     return f'<section class="d-sec" id="books"><h2>{esc(it.get("booksTitle") or "함께 읽는 책")}</h2>{sub}<ul class="bk-list">{cards}</ul>{note}</section>'
 
 

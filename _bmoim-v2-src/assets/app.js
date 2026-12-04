@@ -742,7 +742,7 @@
     const bkPct = item.bookDiscount || 0;
     const feeCredit = item.bookFeeCredit || 0;
     const sale = p => bkPct ? Math.floor(p * (100 - bkPct) / 100 / 10) * 10 : p;
-    const books = (item.books || []).filter(b => b.price).map(b => ({ ...b, list: b.price, price: sale(b.price) }));
+    const books = item.booksClosed ? [] : (item.books || []).filter(b => b.price).map(b => ({ ...b, list: b.price, price: sale(b.price) }));
     const coupon = item.coupon || null;
     const ship = item.bookShip || null;  // 책 택배 배송 (배송비 fee, 책값 freeOver 원 이상 무료)
     const shipFeeOf = sum => (ship && sum < (ship.freeOver || Infinity) ? ship.fee : 0);  // 참가자 선물 쿠폰 (예: 행사 당일 쓰는 5,000원 도서 쿠폰) — 입금액과는 따로
