@@ -687,13 +687,15 @@ function v3Mail_(to, subject, inner) {
     return 'sent';
   } catch (e) { return 'failed'; }
 }
-/** 운영자·매니저 받는 사람: OPERATOR_EMAIL(기본: 스크립트 소유 계정) + MANAGER_EMAILS(기본: yorokobi720@gmail.com) */
+/** 운영자·매니저 받는 사람: OPERATOR_EMAIL(기본: 스크립트 소유 계정) + MANAGER_EMAILS(기본: 써든리 joyfulldelivery@naver.com)
+ *  예전 매니저 주소(yorokobi720@gmail.com)가 스크립트 속성에 남아 있어도 새 주소로 바꿔 보냄 (2026-12-05) */
 function v3OpsTo_() {
   var list = [];
   var owner = '';
   try { owner = Session.getEffectiveUser().getEmail(); } catch (e) { /* 무시 */ }
-  String(v3Prop_('OPERATOR_EMAIL', owner) + ',' + v3Prop_('MANAGER_EMAILS', 'yorokobi720@gmail.com')).split(',').forEach(function (x) {
+  String(v3Prop_('OPERATOR_EMAIL', owner) + ',' + v3Prop_('MANAGER_EMAILS', 'joyfulldelivery@naver.com')).split(',').forEach(function (x) {
     var e = v2Email_(x);
+    if (e && e.toLowerCase() === 'yorokobi720@gmail.com') e = 'joyfulldelivery@naver.com';
     if (e && list.indexOf(e.toLowerCase()) === -1) list.push(e.toLowerCase());
   });
   return list.join(',');
