@@ -1250,21 +1250,65 @@ def build_dashboard():
                                               head_extra='<meta name="referrer" content="no-referrer">\n'))
 
 
-def build_space_done():
-    """대관 확정(입금 확인) 후 신청자에게 보내는 안내 페이지 — space/done/ (검색 제외)"""
+def build_space_done(hold=None):
+    """대관 확정(입금 확인) 후 신청자에게 보내는 안내 페이지 — space/done/ (검색 제외).
+    hold를 주면 정기 대관 전용 안내(space/done/<hold id>/)를 만든다."""
     st, intro = SITE['store'], SPACES.get('intro', {})
     amen = ''.join(f'<li>{ICON["check"]}{esc(x)}</li>' for x in intro.get('amenities', []))
     refund = ''.join(f'<li>{esc(r.replace("모임 ", "이용일 "))}</li>' for r in SITE['refund']['materials'])
-    rel = '../../'
-    body = f'''
-<main id="main" class="wrap narrow done-page">
+    rel = '../../../' if hold else '../../'
+    if hold:
+        wk = '월화수목금토일'
+        def kd(d):
+            y, m, dd = map(int, d.split('-'))
+            return f'{m}월 {dd}일({wk[datetime(y, m, dd).weekday()]})'
+        ds = sorted(hold['dates'])
+        rows = ''.join(f'<li><b>{i}회</b><span>{kd(d)}</span></li>' for i, d in enumerate(ds, 1))
+        y0, y1 = ds[0][:4], ds[-1][:4]
+        span = f'{y0}년 {int(ds[0][5:7])}월 ~ {int(ds[-1][5:7])}월' if y0 == y1 else f'{y0}.{ds[0][5:7]} ~ {y1}.{ds[-1][5:7]}'
+        title = esc(hold.get('title') or '정기 대관')
+        where = '매장 전체' if hold['space'] == '전체 대관' else hold['space']
+        hero = f'''
+  <section class="done-hero">
+    <p class="done-badge">{ICON["check"]} 정기 대관 확정</p>
+    <h1>{title}<br>정기 대관이 확정됐어요</h1>
+    <p><b>{span}<br>일요일 {esc(hold["start"])}–{esc(hold["end"])} · {esc(where)}</b><br>모든 회차를 미리 잡아 두었어요. 다른 모임·대관과 겹치지 않아요.</p>
+  </section>
+
+  <section class="plain-card done-sec" aria-labelledby="dSch">
+    <h2 class="sec-title" id="dSch">{ICON["clock"]} 확정된 일정 · {len(ds)}회</h2>
+    <ul class="done-dates">{rows}</ul>
+    <p class="muted small">매회 일요일 {esc(hold["start"])}–{esc(hold["end"])} · {esc(where)}</p>
+  </section>'''
+        use = f'''
+      <li>모임 시간 동안 매장 전체를 모임 전용으로 쓰실 수 있어요.</li>
+      <li>끝나는 시간({esc(hold["end"])})에 맞춰 자리를 정리해 주세요.</li>
+      <li>서가의 책은 자유롭게 꺼내 보셔도 돼요. 다 보신 책은 제자리에 꽂아 주세요.</li>
+      <li>쉬는 회차가 생기거나 날짜를 바꾸고 싶으시면 미리 말씀해 주세요.</li>'''
+        tail = ''
+    else:
+        hero = f'''
   <section class="done-hero">
     <p class="done-badge">{ICON["check"]} 대관 확정</p>
     <h1>대관이 확정됐어요</h1>
     <p>입금이 확인되었어요. 예약하신 날, 104개의 서가와 함께 반갑게 맞을게요.</p>
     <a class="btn primary" href="{rel}my/">내 예약 확인하기</a>
     <p class="muted small">신청번호와 휴대폰 번호로 날짜·시간·공간을 다시 볼 수 있어요.</p>
-  </section>
+  </section>'''
+        use = '''
+      <li>예약하신 시간에 맞춰 와 주세요. 도착하시면 카운터에 신청자 이름을 말씀해 주세요.</li>
+      <li>다음 이용하시는 분을 위해 끝나는 시간에 맞춰 자리를 정리해 주세요.</li>
+      <li>서가의 책은 자유롭게 꺼내 보셔도 돼요. 다 보신 책은 제자리에 꽂아 주세요.</li>
+      <li>시간을 늘리고 싶으시면 미리 말씀해 주세요. 뒤 예약이 없으면 이어서 쓰실 수 있어요.</li>'''
+        tail = f'''
+
+  <section class="plain-card done-sec" aria-labelledby="dRf">
+    <h2 class="sec-title" id="dRf">일정 변경 · 취소</h2>
+    <ul class="refund-list">{refund}</ul>
+    <p class="muted small">{esc(SITE["refund"]["contact"])}</p>
+  </section>'''
+    body = f'''
+<main id="main" class="wrap narrow done-page">{hero}
 
   <section class="plain-card done-sec" aria-labelledby="dWay">
     <h2 class="sec-title" id="dWay">{ICON["pin"]} 오시는 길</h2>
@@ -1275,24 +1319,14 @@ def build_space_done():
 
   <section class="plain-card done-sec" aria-labelledby="dUse">
     <h2 class="sec-title" id="dUse">{ICON["clock"]} 이용 안내</h2>
-    <ul class="done-list">
-      <li>예약하신 시간에 맞춰 와 주세요. 도착하시면 카운터에 신청자 이름을 말씀해 주세요.</li>
-      <li>다음 이용하시는 분을 위해 끝나는 시간에 맞춰 자리를 정리해 주세요.</li>
-      <li>서가의 책은 자유롭게 꺼내 보셔도 돼요. 다 보신 책은 제자리에 꽂아 주세요.</li>
-      <li>시간을 늘리고 싶으시면 미리 말씀해 주세요. 뒤 예약이 없으면 이어서 쓰실 수 있어요.</li>
+    <ul class="done-list">{use}
     </ul>
   </section>
 
   <section class="plain-card done-sec" aria-labelledby="dAm">
     <h2 class="sec-title" id="dAm">기본으로 드려요</h2>
     <div class="amenities"><ul>{amen}</ul><p class="muted small">{esc(intro.get("amenitiesNote", ""))}</p></div>
-  </section>
-
-  <section class="plain-card done-sec" aria-labelledby="dRf">
-    <h2 class="sec-title" id="dRf">일정 변경 · 취소</h2>
-    <ul class="refund-list">{refund}</ul>
-    <p class="muted small">{esc(SITE["refund"]["contact"])}</p>
-  </section>
+  </section>{tail}
 
   <section class="done-sec done-foot">
     <p>궁금한 점은 인스타그램으로 편하게 물어봐 주세요.</p>
@@ -1302,10 +1336,12 @@ def build_space_done():
     </div>
   </section>
 </main>'''
-    write('space/done/index.html', layout(page_id='space', title='대관 확정 안내 · 비북스 b.moim',
-                                          desc='비북스 공간 대관이 확정됐어요. 오시는 길, 이용 안내, 기본 비품, 변경·취소 규정을 확인하세요.',
-                                          body=body, depth=2, path='space/done/', private=True,
-                                          og_image=img_abs((SPACES.get('heroPhotos') or {}).get('main'))))
+    path = f'space/done/{hold["id"]}/' if hold else 'space/done/'
+    t = f'{hold.get("title") or "정기 대관"} 정기 대관 안내 · 비북스 b.moim' if hold else '대관 확정 안내 · 비북스 b.moim'
+    write(path + 'index.html', layout(page_id='space', title=t,
+                                      desc='비북스 공간 대관이 확정됐어요. 오시는 길, 이용 안내, 기본 비품을 확인하세요.',
+                                      body=body, depth=3 if hold else 2, path=path, private=True,
+                                      og_image=img_abs((SPACES.get('heroPhotos') or {}).get('main'))))
 
 
 def build_my():
@@ -1710,6 +1746,8 @@ def main():
         build_detail(it, others)
     build_space()
     build_space_done()
+    for h in MOIMS.get('holds', []):
+        build_space_done(h)
     build_host()
     build_dashboard()
     build_my()
