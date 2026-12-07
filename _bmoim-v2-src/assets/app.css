@@ -978,3 +978,17 @@ body:has(.theme-chaedal) .bk-opt.on { border-color: #3f4d74; background: #fff8c9
   .theme-chaedal .d-poster { width: min(86%, 340px); margin: 0 auto; }
   .theme-chaedal .d-left { align-items: center; }
 }
+
+/* ── 대관 확정 안내 (space/done/) ─────────── */
+.done-page { padding-block: 32px 56px; display: flex; flex-direction: column; gap: 18px; }
+.done-hero { text-align: center; padding: 34px 20px 26px; background: var(--paper); border-radius: var(--r-lg); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.done-hero h1 { font-family: var(--serif); font-size: 28px; font-weight: 700; text-wrap: balance; margin: 0; }
+.done-hero p { margin: 0; color: var(--ink-2); max-width: 32em; }
+.done-badge { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 13px; color: var(--ok); letter-spacing: .04em; }
+.done-sec .sec-title { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.done-addr { font-weight: 700; color: var(--ink); margin: 0 0 4px; }
+.done-sec .btn.sm { margin-top: 12px; }
+.done-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: var(--ink-2); }
+.done-foot { text-align: center; }
+.done-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
+@media (max-width: 520px) { .done-hero h1 { font-size: 23px; } .done-sec.plain-card { padding: 20px; } }

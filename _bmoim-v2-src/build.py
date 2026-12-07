@@ -1250,6 +1250,64 @@ def build_dashboard():
                                               head_extra='<meta name="referrer" content="no-referrer">\n'))
 
 
+def build_space_done():
+    """대관 확정(입금 확인) 후 신청자에게 보내는 안내 페이지 — space/done/ (검색 제외)"""
+    st, intro = SITE['store'], SPACES.get('intro', {})
+    amen = ''.join(f'<li>{ICON["check"]}{esc(x)}</li>' for x in intro.get('amenities', []))
+    refund = ''.join(f'<li>{esc(r.replace("모임 ", "이용일 "))}</li>' for r in SITE['refund']['materials'])
+    rel = '../../'
+    body = f'''
+<main id="main" class="wrap narrow done-page">
+  <section class="done-hero">
+    <p class="done-badge">{ICON["check"]} 대관 확정</p>
+    <h1>대관이 확정됐어요</h1>
+    <p>입금이 확인되었어요. 예약하신 날, 104개의 서가와 함께 반갑게 맞을게요.</p>
+    <a class="btn primary" href="{rel}my/">내 예약 확인하기</a>
+    <p class="muted small">신청번호와 휴대폰 번호로 날짜·시간·공간을 다시 볼 수 있어요.</p>
+  </section>
+
+  <section class="plain-card done-sec" aria-labelledby="dWay">
+    <h2 class="sec-title" id="dWay">{ICON["pin"]} 오시는 길</h2>
+    <p class="done-addr">{esc(st["address"])}</p>
+    <p class="muted small">건물 지하에 있어요. 주차할 수 있어요.</p>
+    <a class="btn outline sm" href="{esc(st["mapUrl"])}" target="_blank" rel="noopener">{ICON["map"]} 네이버 지도에서 보기</a>
+  </section>
+
+  <section class="plain-card done-sec" aria-labelledby="dUse">
+    <h2 class="sec-title" id="dUse">{ICON["clock"]} 이용 안내</h2>
+    <ul class="done-list">
+      <li>예약하신 시간에 맞춰 와 주세요. 도착하시면 카운터에 신청자 이름을 말씀해 주세요.</li>
+      <li>다음 이용하시는 분을 위해 끝나는 시간에 맞춰 자리를 정리해 주세요.</li>
+      <li>서가의 책은 자유롭게 꺼내 보셔도 돼요. 다 보신 책은 제자리에 꽂아 주세요.</li>
+      <li>시간을 늘리고 싶으시면 미리 말씀해 주세요. 뒤 예약이 없으면 이어서 쓰실 수 있어요.</li>
+    </ul>
+  </section>
+
+  <section class="plain-card done-sec" aria-labelledby="dAm">
+    <h2 class="sec-title" id="dAm">기본으로 드려요</h2>
+    <div class="amenities"><ul>{amen}</ul><p class="muted small">{esc(intro.get("amenitiesNote", ""))}</p></div>
+  </section>
+
+  <section class="plain-card done-sec" aria-labelledby="dRf">
+    <h2 class="sec-title" id="dRf">일정 변경 · 취소</h2>
+    <ul class="refund-list">{refund}</ul>
+    <p class="muted small">{esc(SITE["refund"]["contact"])}</p>
+  </section>
+
+  <section class="done-sec done-foot">
+    <p>궁금한 점은 인스타그램으로 편하게 물어봐 주세요.</p>
+    <div class="done-btns">
+      <a class="btn outline" href="https://instagram.com/{esc(st["instagram"])}" target="_blank" rel="noopener">{ICON["insta"]} @{esc(st["instagram"])}</a>
+      <a class="btn ghost" href="{rel}">이번 달 비모임 보기</a>
+    </div>
+  </section>
+</main>'''
+    write('space/done/index.html', layout(page_id='space', title='대관 확정 안내 · 비북스 b.moim',
+                                          desc='비북스 공간 대관이 확정됐어요. 오시는 길, 이용 안내, 기본 비품, 변경·취소 규정을 확인하세요.',
+                                          body=body, depth=2, path='space/done/', private=True,
+                                          og_image=img_abs((SPACES.get('heroPhotos') or {}).get('main'))))
+
+
 def build_my():
     body = f'''
 <main id="main" class="wrap narrow">
@@ -1651,6 +1709,7 @@ def main():
         others = sorted((o for o in ITEMS if o['slug'] != it['slug']), key=lambda o: o['kind'] != it['kind'])[:3]
         build_detail(it, others)
     build_space()
+    build_space_done()
     build_host()
     build_dashboard()
     build_my()
