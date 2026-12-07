@@ -362,6 +362,12 @@ def blocks():
             for sp in spaces:
                 out.append({'date': o['start'].strftime('%Y-%m-%d'), 'space': sp, 'slug': it['slug'],
                             'start': ftime(o['start']), 'end': ftime(o['end']), 'tag': it['title']})
+    # 정기 대관(holds): 사이트에 모임으로 보이지 않고 대관 시간표만 막음 (전체 대관이면 모든 공간)
+    for h in MOIMS.get('holds', []):
+        spaces = [sp['id'] for sp in SPACES['spaces']] if h['space'] == '전체 대관' else [h['space']]
+        for day in h['dates']:
+            for sp in spaces:
+                out.append({'date': day, 'space': sp, 'slug': 'hold:' + h['id'], 'start': h['start'], 'end': h['end'], 'tag': h.get('title') or '정기 대관'})
     return sorted(out, key=lambda b: (b['date'], b['start']))
 
 
