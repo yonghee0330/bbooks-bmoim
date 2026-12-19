@@ -703,6 +703,7 @@ body.has-cta .toast { bottom: 104px; }
 .sh-main:hover img, .sh-tile:hover img { transform: scale(1.04); }
 .sh-main span, .sh-tile span { position: absolute; left: 10px; bottom: 10px; background: rgba(43, 33, 27, .72); color: #fff; font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
 .sh-tile:nth-child(3) { border-top-right-radius: 14px; }
+.sh-tile:last-child:nth-child(4) { grid-column: span 2; } /* 공간 타일이 3개일 때 마지막 타일이 아래 줄을 채움 */
 @media (max-width: 860px) {
   .space-hero { grid-template-columns: 1fr; gap: 22px; padding-top: 28px; }
   .sh-mosaic { order: -1; aspect-ratio: 4 / 3; margin: 0 calc(var(--gutter) * -1); border-radius: 0; gap: 4px; }
@@ -713,7 +714,7 @@ body.has-cta .toast { bottom: 104px; }
   .sh-main { grid-column: 1 / 3; grid-row: 1; }
 }
 
-.space-jump { margin-top: 36px !important; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.space-jump { margin-top: 36px !important; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .sj { display: flex; gap: 10px; align-items: center; padding: 8px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; background: #fff; min-width: 0; transition: border-color .15s, transform .15s; }
 .sj:hover { border-color: var(--ink); transform: translateY(-2px); }
 .sj img { width: 54px; height: 54px; border-radius: 6px; object-fit: cover; flex: 0 0 auto; }

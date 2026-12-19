@@ -11,6 +11,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const SP = CAT.spaces;
   const SPACE = Object.fromEntries(SP.spaces.map(s => [s.id, s]));
+  const RETIRED = new Set(SP.retiredSpaces || []); // 운영을 접은 공간(예: 1인실) — 남은 옛 대관 기록이 다른 공간을 막지 않게 무시
   const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
   const toHM = m => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
   const OPEN = toMin(SP.hours.open), CLOSE = toMin(SP.hours.close), STEP = SP.hours.stepMin;
@@ -157,7 +158,7 @@
     const cs = conflictsOf(spId);
     const moim = CAT.blocks.filter(b => b.date === d && cs.has(b.space))
       .map(b => ({ kind: 'moim', a: toMin(b.start), b: toMin(b.end), tag: b.tag, space: b.space }));
-    const rent = rentBlocks.filter(b => b.date === d && (!b.space || !SPACE[b.space] || cs.has(b.space)))
+    const rent = rentBlocks.filter(b => b.date === d && !RETIRED.has(b.space) && (!b.space || !SPACE[b.space] || cs.has(b.space)))
       .map(b => {
         const m = String(b.time).replace(/[~\-—]/g, '–').match(/(\d{1,2}:\d{2})\s*–\s*(\d{1,2}:\d{2})/);
         return m ? { kind: 'rent', a: toMin(m[1]), b: toMin(m[2]), tag: '대관', space: b.space || '공간 미정' } : null;
