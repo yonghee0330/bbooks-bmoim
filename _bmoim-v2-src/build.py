@@ -620,7 +620,7 @@ def build_hub(kind='moim'):
       </div>
       <a class="guide-card link" href="{rel}space/">
         <h3>공간 대관</h3>
-        <p>세미나실 · 매장 테이블 · 계단 좌석 · 1인실 · 전체 대관. 사진과 요금을 보고 바로 시간을 골라 신청하세요.</p>
+        <p>세미나실 · 매장 테이블 · 계단 좌석 · 전체 대관. 사진과 요금을 보고 바로 시간을 골라 신청하세요.</p>
         <span class="go">대관 보러 가기 {ICON["arrow"]}</span>
       </a>
       <a class="guide-card link" href="{rel}{HOST_DIR}">
@@ -935,7 +935,7 @@ def build_space():
     spaces = SPACES['spaces']
     hero = SPACES.get('heroPhotos') or {}
 
-    # ① 첫 화면: 사진 모자이크 (큰 사진 1 + 공간별 4)
+    # ① 첫 화면: 사진 모자이크 (큰 사진 1 + 공간별 타일)
     tiles = ''.join(
         f'<a class="sh-tile" href="#sp-{slug}"><img src="{esc(img_rel(src, rel))}" alt="{esc(label)}" loading="lazy"><span>{esc(label)}</span></a>'
         for slug, label, src in hero.get('tiles', []))
@@ -951,7 +951,7 @@ def build_space():
         + (f'<p class="sh-kw">{kw}</p>' if kw else '') +
         f'<h1 class="page-title">{intro.get("title", "공간 대관")}</h1>'
         f'<p class="page-desc">{esc(intro.get("desc", ""))}</p>'
-        f'<ul class="sh-facts"><li><b>{len(spaces)}</b>곳의 공간</li><li><b>{min_p}~{max_p}</b>인</li>'
+        f'<ul class="sh-facts"><li><b>{len(spaces)}</b>곳의 공간</li><li>최대 <b>{max_p}</b>인</li>'
         f'<li><b>{esc(h["open"])}–{esc(h["close"])}</b></li><li><b>30분</b> 단위 예약</li></ul>'
         '<div class="sh-cta"><a class="btn primary" href="#book">예약하러 가기</a><a class="btn outline" href="#priceH">요금 보기</a></div>'
         '</div>'
@@ -1111,7 +1111,7 @@ def build_space():
   </section>
 </main>'''
     write('space/index.html', layout(page_id='space', title='공간 대관 · 비북스 b.moim',
-                                     desc='부천 원미동 독립서점 비북스 공간 대관 — 세미나실·매장 테이블·계단 좌석·1인실·전체 대관. 사진과 요금을 보고 예약 가능한 시간을 바로 신청하세요.',
+                                     desc='부천 원미동 독립서점 비북스 공간 대관 — 세미나실·매장 테이블·계단 좌석·전체 대관. 사진과 요금을 보고 예약 가능한 시간을 바로 신청하세요.',
                                      body=body, depth=1, path='space/', extra_scripts=('rent.js',),
                                      og_image=img_abs((SPACES.get('heroPhotos') or {}).get('main') or SPACES['spaces'][0]['photos'][0]['src'])))
 

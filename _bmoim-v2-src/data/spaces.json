@@ -188,72 +188,6 @@
       "suggest": "출간 기념 북토크나 낭독회를 준비 중이라면 여기서 시작해 보세요. 행사 책은 비북스에서 바로 판매할 수 있어요."
     },
     {
-      "id": "1인실",
-      "icon": "🪑",
-      "name": "1인실",
-      "maxPeople": 1,
-      "pricing": {
-        "type": "block",
-        "unit": 10000,
-        "blockHours": 2,
-        "dayPass": {
-          "price": 20000,
-          "regular": 40000,
-          "from": "10:00",
-          "to": "18:00",
-          "label": "오픈 프로모션 50% 할인"
-        },
-        "minHours": 2
-      },
-      "priceText": "2시간 10,000원",
-      "priceUnit": "종일권(10–18시) 20,000원 · 오픈 특가",
-      "tagline": "작가의 방처럼, 오롯이 나에게 집중하는 시간",
-      "fits": "글쓰기 · 작업 · 공부 · 혼자 읽기",
-      "desc": "다른 용도로 쓰던 작은 방을 혼자만의 작업실로 새로 열었어요. 스탠드 불빛 하나, 책상 하나. 문을 닫으면 서점의 소리가 멀어지고, 나만의 속도로 쓰고 읽고 일할 수 있어요.",
-      "features": [
-        "1인 전용 책상과 의자",
-        "스탠드 조명 · 콘센트 · 와이파이",
-        "문만 열면 이어지는 서가"
-      ],
-      "photos": [
-        {
-          "src": "space/solo-1.jpg",
-          "thumb": "space/thumb/solo-1.jpg",
-          "caption": "스탠드 불빛 아래, 나만의 책상"
-        },
-        {
-          "src": "space/solo-2.jpg",
-          "thumb": "space/thumb/solo-2.jpg",
-          "caption": "작은 선반에 오늘 읽을 책을"
-        },
-        {
-          "src": "space/solo-3.jpg",
-          "thumb": "space/thumb/solo-3.jpg",
-          "caption": "튤립 한 송이가 놓인 책상"
-        },
-        {
-          "src": "space/solo-4.jpg",
-          "thumb": "space/thumb/solo-4.jpg",
-          "caption": "몰입하기 좋은 자리"
-        },
-        {
-          "src": "space/solo-5.jpg",
-          "thumb": "space/thumb/solo-5.jpg",
-          "caption": "문만 열면 서가로 이어져요"
-        },
-        {
-          "src": "space/solo-6.jpg",
-          "thumb": "space/thumb/solo-6.jpg",
-          "caption": "늦은 오후의 따뜻한 조명"
-        }
-      ],
-      "conflicts": [
-        "전체 대관"
-      ],
-      "new": true,
-      "suggest": "종일권(10~18시)으로 하루를 통째로 맡겨 보세요. 막히는 순간엔 문 밖 104개의 서가가 기다리고 있어요."
-    },
-    {
       "id": "전체 대관",
       "icon": "🏠",
       "name": "매장 전체 대관",
@@ -306,8 +240,7 @@
       "conflicts": [
         "세미나실",
         "매장 테이블",
-        "계단 좌석",
-        "1인실"
+        "계단 좌석"
       ],
       "tagline": "비북스 전체를, 그날만큼은 당신의 공간으로",
       "suggest": "40명 규모 행사라면 계단 좌석은 무대로, 매장 테이블은 다과 자리로, 세미나실은 대기실로 나눠 써 보세요."
@@ -348,11 +281,6 @@
         "stairs",
         "계단 좌석",
         "space/stairs-1.jpg"
-      ],
-      [
-        "solo",
-        "1인실",
-        "space/solo-1.jpg"
       ]
     ]
   },
@@ -390,5 +318,8 @@
     ],
     "amenitiesNote": "모두 대관 요금에 포함돼 있어요. 모니터·프로젝터에 연결할 노트북만 챙겨 와 주세요."
   },
-  "billingNote": "시간은 30분 단위로 고를 수 있고, 요금은 1시간 단위로 올려 계산돼요. (예: 1시간 30분 → 2시간 요금)"
+  "billingNote": "시간은 30분 단위로 고를 수 있고, 요금은 1시간 단위로 올려 계산돼요. (예: 1시간 30분 → 2시간 요금)",
+  "retiredSpaces": [
+    "1인실"
+  ]
 }
