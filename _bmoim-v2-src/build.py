@@ -48,8 +48,8 @@ def _arg(name):
 
 
 REPO = os.path.abspath(os.path.join(ROOT, '..'))
-# 운영 출력 폴더: 메인 사이트 저장소(~/Documents/bbooks)의 moim/ — --out 으로 바꿀 수 있음
-OUT = os.path.abspath(os.path.expanduser(_arg('--out') or '~/Documents/bbooks/moim'))
+# 운영 출력 폴더: 메인 사이트 저장소(이 저장소 옆 bbooks/)의 moim/ — --out 으로 바꿀 수 있음
+OUT = os.path.abspath(os.path.expanduser(_arg('--out') or os.path.join(REPO, '..', 'bbooks', 'moim')))
 OLD_BASE = 'https://moim.bbooks.co.kr'  # 예전 주소 (넘겨 주기용으로만 남김)
 DIST = REPO if STUBS else (OUT if SHEET else os.path.join(ROOT, 'share' if SHARE else 'dist'))
 # 운영 사이트 루트에는 기존 host/ 폴더(옛 호스트 현황)가 있어서 '모임 열기'는 open/ 에 둡니다
@@ -406,7 +406,7 @@ PERIOD = SITE['month'].get('period') or SITE['month']['title'].replace(' 비모�
 NAV = [('hub', '', f'{PERIOD} 모임'), ('events', 'events/', f'{PERIOD} 행사'), ('cal', '#cal', '일정 달력'), ('space', 'space/', '공간 대관'), ('host', HOST_DIR, '모임 열기')]
 
 
-OG_BY_PAGE = {'hub': 'og_hub_winter.png', 'events': 'og_events.png', 'host': 'og_host.png', 'dashboard': 'og_dashboard.png', 'my': 'og_my.png', 'cards': 'og_cards.png'}
+OG_BY_PAGE = {'hub': 'og_hub_jan.png', 'events': 'og_events.png', 'host': 'og_host.png', 'dashboard': 'og_dashboard.png', 'my': 'og_my.png', 'cards': 'og_cards.png'}
 
 
 def layout(*, page_id, title, desc, body, depth, path, og_image=None, og_type='website',

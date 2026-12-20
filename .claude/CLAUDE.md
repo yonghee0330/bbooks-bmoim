@@ -5,18 +5,18 @@
 
 ## 0. 2026-10-05 주소 이전 (가장 먼저 읽을 것)
 
-**비모임은 이제 https://bbooks.co.kr/moim/ 에 있다.** 사이트 파일은 메인 사이트 저장소 `~/Documents/bbooks`(repo yonghee0330/bbooks, CNAME bbooks.co.kr)의 `moim/` 폴더로 나간다.
+**비모임은 이제 https://bbooks.co.kr/moim/ 에 있다.** 사이트 파일은 메인 사이트 저장소 `~/Documents/AI-작업물/20_비북스/bbooks`(repo yonghee0330/bbooks, CNAME bbooks.co.kr)의 `moim/` 폴더로 나간다.
 이 저장소(`bbooks-bmoim`, CNAME moim.bbooks.co.kr)는 **원본(`_bmoim-v2-src/`)과 Apps Script 코드를 보관**하고, 사이트 파일은 옛 주소 `moim.bbooks.co.kr/...` 를 새 주소로 넘겨 주는 페이지(`--stubs`)만 남아 있다. 이 저장소 루트의 `index.html m/ space/ open/ my/ cards/ v2/ *.html` 은 전부 넘김 페이지이니 **고치지 말 것.**
 
 ## 1. 한눈에
 
 | 무엇 | 어디 |
 |---|---|
-| 운영 사이트 | https://bbooks.co.kr/moim/ — 파일은 `~/Documents/bbooks/moim/` (생성물, 직접 수정 금지) |
+| 운영 사이트 | https://bbooks.co.kr/moim/ — 파일은 `~/Documents/AI-작업물/20_비북스/bbooks/moim/` (생성물, 직접 수정 금지) |
 | 원본 | 이 저장소 `_bmoim-v2-src/` — `data/moims.json · spaces.json · site.json`, `assets/app.js · rent.js · app.css · cards.js`, `build.py`, `deploy.sh` |
 | 옛 주소 | moim.bbooks.co.kr → 이 저장소(GitHub Pages)가 새 주소로 넘김. 지우지 말 것(이미 퍼진 링크·메일) |
 | Apps Script 운영 코드 사본 | `apps-script/live/Code.js` (현재 배포 **버전 24**) |
-| Apps Script 배포 도구 | `/Users/mac/Desktop/INBOX-B/bmoim-v2/apps-script/clasp/deploy.sh` |
+| Apps Script 배포 도구 | `/Users/mac/Documents/AI-작업물/20_비북스/INBOX-B/bmoim-v2/apps-script/clasp/deploy.sh` |
 | 구글 시트 | `186sx_pR2M2chevM3HJtCNWnK0LJLrQGGCKj6YEjbYWM` (탭: 모임신청 · 대관신청 · 점주코드 · 개설신청), 공유 "제한됨" |
 | 로컬 미리보기 | launch.json `bmoim-root` (port 8799) — 아래 4번 |
 
@@ -28,7 +28,7 @@
 1. `_bmoim-v2-src/` 의 JSON·JS·CSS·build.py 를 고친다.
 2. 확인용 빌드: `python3 _bmoim-v2-src/build.py --sheet --out /private/tmp/bmoim-preview/site/moim` (운영 폴더를 건드리지 않음). 빌드가 알려 주는 것: 데이터 오류, 일정 겹침, 포스터 규격, **깨진 링크 검사**, 이미지 복사 수. 경고는 사용자에게 알린다.
 3. JS를 고쳤으면 `node --check _bmoim-v2-src/assets/app.js` 등으로 문법 확인.
-4. **운영 배포: `sh _bmoim-v2-src/deploy.sh "커밋 메시지"`** — 빌드 → `~/Documents/bbooks/moim/` → bbooks 저장소 커밋·푸시(메인 사이트 저장소라 다른 파일은 건드리지 않음). 문구·요금처럼 사용자 확인이 필요한 내용은 먼저 보여 주고 "배포해"를 받은 뒤 올린다.
+4. **운영 배포: `sh _bmoim-v2-src/deploy.sh "커밋 메시지"`** — 빌드 → `~/Documents/AI-작업물/20_비북스/bbooks/moim/` → bbooks 저장소 커밋·푸시(메인 사이트 저장소라 다른 파일은 건드리지 않음). 문구·요금처럼 사용자 확인이 필요한 내용은 먼저 보여 주고 "배포해"를 받은 뒤 올린다.
 5. 이 저장소(원본)도 커밋·푸시: `git add _bmoim-v2-src apps-script/live/Code.js .claude && git commit && git push` (`.DS_Store`, `node_modules/`, `apps-script/Code.gs`(옛 문자 API 키), 사용자가 만든 `scripts/*` 같은 미추적 파일은 넣지 말 것). 커밋 메시지는 한국어 한 줄 + 빈 줄 + `Co-Authored-By` 줄. push 출력의 토큰(ghp_…)은 `sed -E 's/ghp_[A-Za-z0-9]+/ghp_***/g'` 로 가린다.
 6. 반영 확인: `until curl -s "https://bbooks.co.kr/moim/<경로>?t=$RANDOM" | grep -q '<바뀐 문구>'; do sleep 10; done` (긴 `sleep` 이어 붙이기는 막힘 — until 루프).
 7. 옛 주소 넘김 페이지를 다시 만들 일(모임 slug 추가 등)은 거의 없다 — 없는 주소는 `404.html` 이 같은 경로의 새 주소로 넘긴다. 필요하면 `python3 _bmoim-v2-src/build.py --stubs` 후 이 저장소만 커밋.
@@ -37,7 +37,7 @@
 ## 3. Apps Script (구글 시트 백엔드)
 
 - 배포: `apps-script/live/Code.js` 수정 → `node -e "new Function(require('fs').readFileSync('apps-script/live/Code.js','utf8'))"` 로 문법 확인 →
-  `bash /Users/mac/Desktop/INBOX-B/bmoim-v2/apps-script/clasp/deploy.sh "변경 설명"` (push → 새 버전 → 기존 배포 ID 갱신을 한 번에 함).
+  `bash /Users/mac/Documents/AI-작업물/20_비북스/INBOX-B/bmoim-v2/apps-script/clasp/deploy.sh "변경 설명"` (push → 새 버전 → 기존 배포 ID 갱신을 한 번에 함).
 - **절대 "새 배포"를 만들지 않는다.** 배포 ID `AKfycbx7-YcNCpiwlEsIMBTvWAReULt_bNTZgLV908XNsBqv-bnurJZ5u-6sg32MgQIHWZW6HQ` 가 사이트에 박혀 있다. 롤백은 `deploy -V <이전 버전>`.
 - 새 권한(스코프)이 필요한 코드는 사용자가 편집기에서 함수를 한 번 실행해 승인한 뒤에 배포해야 한다. 편집기: https://script.google.com/d/1La7qXwWHKPVus9equlZi672_PUF0YtKwhohz6EYq7UcjUPu8fj61WmFD/edit
 - 웹앱 호출 테스트: `curl -sL -H 'Content-Type: text/plain' -d '{"action":"..."}' "https://script.google.com/macros/s/<배포ID>/exec"` (`-X POST` 쓰지 말 것 — 리다이렉트에서 깨짐).
@@ -61,12 +61,12 @@
 
 미리보기 서버는 `~/Documents`·`~/Desktop` 을 읽지 못하므로 `/private/tmp/bmoim-preview/` 에 사본을 둔다(재부팅하면 지워지니 매번 다시 만든다).
 ```
-mkdir -p /private/tmp/bmoim-preview && cp /Users/mac/Desktop/INBOX-B/bmoim-v2/preview/serve.py /private/tmp/bmoim-preview/
+mkdir -p /private/tmp/bmoim-preview && cp /Users/mac/Documents/AI-작업물/20_비북스/INBOX-B/bmoim-v2/preview/serve.py /private/tmp/bmoim-preview/
 python3 _bmoim-v2-src/build.py --sheet --out /private/tmp/bmoim-preview/site/moim
 ```
 그다음 `preview_start {name: "bmoim-root"}` → http://localhost:8799/moim/ (서버가 꺼져 있으면 다시 start). 미리보기도 실제 시트/웹앱에 연결돼 있으니 **신청 제출 버튼은 누르지 않는다**(실제 행·메일이 생김). 스크린샷이 이전 화면으로 남는 일이 있어, `scrollIntoView({behavior:'instant'})` 후 다시 찍는다.
 
-- **카톡 미리보기(OG) 이미지**: 모임 상세는 포스터, 공간은 공간 사진, 나머지 페이지(메인·행사·모임 열기·호스트 현황·내 신청·카드)는 글자만 쓴 `images/og_*.png`. 월 제목(`site.json` month.period)이 바뀌면 `python3 _bmoim-v2-src/tools/make_og.py` 를 다시 실행해 이미지를 새로 만든다(build.py 의 `OG_BY_PAGE` 가 연결). 메인(hub) 썸네일은 12월 시즌용 겨울 일러스트 `og_hub_winter.png`(원본 SVG `tools/og_hub_winter.svg`, 크롬 headless 로 1200×630 캡처) — 1월 이후 `OG_BY_PAGE['hub']` 를 `og_hub.png`(글자판)로 되돌리거나 새 시즌 이미지로 교체. 임시 포스터는 `tools/make_temp_poster.py`(글자만 1080×1350). 배포 후 카톡은 미리보기를 캐시하니 카카오 디버거(developers.kakao.com/tool/debugger/sharing)에서 해당 주소를 '초기화'해야 새 모양이 나온다.
+- **카톡 미리보기(OG) 이미지**: 모임 상세는 포스터, 공간은 공간 사진, 나머지 페이지(메인·행사·모임 열기·호스트 현황·내 신청·카드)는 글자만 쓴 `images/og_*.png`. 월 제목(`site.json` month.period)이 바뀌면 `python3 _bmoim-v2-src/tools/make_og.py` 를 다시 실행해 이미지를 새로 만든다(build.py 의 `OG_BY_PAGE` 가 연결). 메인(hub) 썸네일은 1월용 겨울 일러스트 `og_hub_jan.png`(원본 SVG `tools/og_hub_jan.svg`, 크롬 headless 로 1200×630 캡처, 12월판은 `og_hub_winter`) — 글자에 달 이름이 들어 있으니 달이 바뀌면 `OG_BY_PAGE['hub']` 를 `og_hub.png`(글자판)로 되돌리거나 새 이미지로 교체. 임시 포스터는 `tools/make_temp_poster.py`(글자만 1080×1350). 배포 후 카톡은 미리보기를 캐시하니 카카오 디버거(developers.kakao.com/tool/debugger/sharing)에서 해당 주소를 '초기화'해야 새 모양이 나온다.
 
 ## 5. 지켜야 할 것
 

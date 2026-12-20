@@ -8,7 +8,8 @@
     "언어",
     "챌린지",
     "AI·스터디",
-    "건강·몸"
+    "건강·몸",
+    "인문학"
   ],
   "holds": [
     {
@@ -43,13 +44,14 @@
     "챌린지": "#7E4FA8",
     "_event": "#1F2633",
     "AI·스터디": "#2F6B5E",
-    "건강·몸": "#8B6B4A"
+    "건강·몸": "#8B6B4A",
+    "인문학": "#A34B5E"
   },
   "items": [
     {
       "slug": "storyaunt-2611",
       "kind": "moim",
-      "status": "open",
+      "status": "hidden",
       "title": "그림책 읽어주는 이모",
       "short": "그림책 이모",
       "oneLiner": "그림책 3권을 읽고 독후활동을 합니다",
@@ -165,7 +167,7 @@
     {
       "slug": "little-friday-2611",
       "kind": "moim",
-      "status": "open",
+      "status": "hidden",
       "title": "Little Friday Salon",
       "short": "리틀 프라이데이",
       "oneLiner": "책과 차가 머무는 목요일 저녁",
@@ -228,7 +230,7 @@
     {
       "slug": "rainbow-fish-2611",
       "kind": "moim",
-      "status": "open",
+      "status": "hidden",
       "title": "무지개 물고기 Tea Party",
       "short": "무지개 물고기",
       "oneLiner": "A Little Book, A Little Tea, A Big Friendship!",
@@ -408,7 +410,7 @@
     {
       "slug": "japan-pilsa-2610",
       "kind": "moim",
-      "status": "open",
+      "status": "hidden",
       "title": "써든리와 함께하는 일본어 명대사 필사 모임",
       "short": "일본어 필사",
       "oneLiner": "읽고, 예고편을 보고, 쓰는 입체적인 필사",
@@ -486,7 +488,7 @@
     {
       "slug": "craft-club-2611",
       "kind": "moim",
-      "status": "open",
+      "status": "hidden",
       "title": "Craft Club",
       "short": "Craft Club",
       "oneLiner": "자유롭게 만들고 놀며 영국 문화도 나누는 크래프트 모임",
@@ -654,7 +656,7 @@
     {
       "slug": "ear-therapy-2611",
       "kind": "moim",
-      "status": "open",
+      "status": "hidden",
       "title": "이혈테라피 1day class",
       "short": "이혈테라피",
       "oneLiner": "귀로 알아보는 내 몸 이야기",
@@ -716,7 +718,7 @@
     {
       "slug": "btalk-seogyul-2611",
       "kind": "event",
-      "status": "closed",
+      "status": "hidden",
       "theme": "chaedal",
       "title": "비톡스 · 서귤 작가 북토크",
       "short": "서귤 북토크",
@@ -1488,6 +1490,324 @@
       "sheetName": "나는 특별해! 크리스마스 티파티",
       "sheetMonths": [
         "12월"
+      ]
+    },
+    {
+      "slug": "teen-humanities-2701",
+      "kind": "moim",
+      "status": "open",
+      "title": "청소년 인문학",
+      "short": "청소년 인문학",
+      "oneLiner": "고석근 작가님과 함께 나누는 재밌는 철학 이야기",
+      "tags": [
+        "인문학"
+      ],
+      "audience": "중·고등학생",
+      "host": {
+        "name": "책방 파도",
+        "insta": "padobooks0.1",
+        "bio": "책과 그림을 좋아하는 파도입니다!"
+      },
+      "poster": "teen_humanities_jan2027.png",
+      "summary": "고석근 작가와 함께 고대·중세·근대·현대 철학사를 쉽게 풀어 보는 중·고등학생 인문학 모임. 2027년 1월 5·12·19·26일(화) 10:00–12:00, 총 4회.",
+      "period": "2027. 1. 5 – 1. 26 · 총 4회",
+      "regular": "매주 화요일 10:00–12:00",
+      "cardDateLabel": "1.05–1.26 매주 (화) 10:00",
+      "body": [
+        "고대, 중세, 근대, 현대 철학사의 흐름을 누구나 쉽게 이해할 수 있게 이야기 나누며 배워요.",
+        "구슬이 꿰어지듯 철학의 역사를 꿰어 보는 시간이에요.",
+        "강사는 고석근 작가님이고, 1월 화요일 오전에 네 번 이어서 만나요."
+      ],
+      "highlights": [
+        {
+          "label": "강사",
+          "value": "고석근 작가"
+        },
+        {
+          "label": "주제",
+          "value": "고대 · 중세 · 근대 · 현대 철학사 이야기"
+        },
+        {
+          "label": "참가비",
+          "value": "총 4회 60,000원 (1회 15,000원)"
+        },
+        {
+          "label": "준비물",
+          "value": "없음"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "jan",
+          "name": "1월 4회 과정",
+          "dates": [
+            {
+              "start": "2027-01-05T10:00",
+              "end": "2027-01-05T12:00",
+              "space": "세미나실"
+            },
+            {
+              "start": "2027-01-12T10:00",
+              "end": "2027-01-12T12:00",
+              "space": "세미나실"
+            },
+            {
+              "start": "2027-01-19T10:00",
+              "end": "2027-01-19T12:00",
+              "space": "세미나실"
+            },
+            {
+              "start": "2027-01-26T10:00",
+              "end": "2027-01-26T12:00",
+              "space": "세미나실"
+            }
+          ],
+          "capacity": 6,
+          "price": 60000,
+          "sheetSession": "1월_청소년인문학"
+        }
+      ],
+      "materials": false,
+      "priceNote": "총 4회 참가비 · 1회 15,000원",
+      "nameLabel": "입금자 이름 (학생 또는 보호자)",
+      "applyFields": [
+        {
+          "id": "childName",
+          "label": "학생 이름",
+          "required": true,
+          "placeholder": "예) 김하늘"
+        },
+        {
+          "id": "childAge",
+          "label": "학년",
+          "required": true,
+          "placeholder": "예) 중2 · 고1"
+        }
+      ],
+      "applyFieldsNote": "학생 이름과 학년은 모임 준비에 써요. 만 14세 미만이면 보호자가 신청해 주세요.",
+      "contact": "문의: 인스타그램 @padobooks0.1",
+      "sheetName": "청소년 인문학 1월",
+      "sheetMonths": [
+        "1월"
+      ]
+    },
+    {
+      "slug": "storyaunt-2701",
+      "kind": "moim",
+      "status": "open",
+      "title": "그림책 읽어주는 이모",
+      "short": "그림책 이모",
+      "oneLiner": "그림책 세 권을 재미나게 읽고 간단한 독후활동을 해요",
+      "tags": [
+        "어린이",
+        "독서"
+      ],
+      "audience": "5세~10세",
+      "host": {
+        "name": "@sammycomma",
+        "insta": "sammycomma",
+        "bio": "누구보다 그림책을 재미나고 즐겁게 읽어주는 이모입니다^^/"
+      },
+      "poster": "story_aunt_jan2027_temp.png",
+      "summary": "5세~10세 친구들과 그림책 세 권을 읽고 간단한 독후활동을 하는 시간. 2027년 1/16(토) 오전 10:30~12:00 부천 원미동 비북스.",
+      "body": [
+        "그림책 세 권을 재미나게 읽어 드려요^^",
+        "그림책을 읽은 뒤에는 간단한 독후 활동을 해요.",
+        "5세~10세 친구들 모여라! 진행 시간은 1시간 30분, 매달 이어지는 모임이에요."
+      ],
+      "highlights": [
+        {
+          "label": "구성",
+          "value": "그림책 3권 읽기 · 독후활동"
+        },
+        {
+          "label": "대상",
+          "value": "5세~10세"
+        },
+        {
+          "label": "준비물",
+          "value": "없음"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "0116",
+          "dates": [
+            {
+              "start": "2027-01-16T10:30",
+              "end": "2027-01-16T12:00",
+              "space": "계단 좌석"
+            }
+          ],
+          "capacity": 15,
+          "price": 15000,
+          "sheetSession": "1월16일_그림책이모"
+        }
+      ],
+      "materials": false,
+      "sheetName": "그림책 읽어주는 이모 1월",
+      "sheetMonths": [
+        "1월"
+      ],
+      "regular": "매달 진행",
+      "nameLabel": "입금자 이름 (보호자)",
+      "applyFields": [
+        {
+          "id": "childName",
+          "label": "아이 이름",
+          "required": true,
+          "placeholder": "예) 김하늘"
+        },
+        {
+          "id": "childAge",
+          "label": "아이 나이",
+          "required": true,
+          "placeholder": "예) 7세 · 만 6세"
+        }
+      ],
+      "applyFieldsNote": "아이 이름과 나이는 활동을 준비하는 데 써요. 참가비는 아이 한 명당이에요. 아이가 여러 명이면 인원을 고르고 아이마다 적어 주세요.",
+      "applyCount": {
+        "label": "참가 아이 수",
+        "max": 5
+      },
+      "posterTemp": true
+    },
+    {
+      "slug": "daon-arctic-party-2701",
+      "kind": "moim",
+      "status": "open",
+      "title": "나는 탐험가! 북극 파티",
+      "short": "키즈 티북 살롱",
+      "oneLiner": "그림책 《북극에 가면》과 함께하는 겨울 북극 탐험 티파티",
+      "tags": [
+        "어린이",
+        "독서",
+        "언어",
+        "음악·차"
+      ],
+      "audience": "5–7세 · 부모 분리 수업",
+      "host": {
+        "name": "다온 글방",
+        "insta": "daon_gulbang",
+        "bio": "Tea+Book 페어링을 제안합니다."
+      },
+      "poster": "daon_arctic_party_jan2027.jpg",
+      "summary": "키즈 티북 살롱 — 그림책 《북극에 가면》 속 토끼 치치가 되어 오로라 티 마술과 빙하 녹이기를 체험하는 90분. 2027년 1/16(토) 13:00–14:30, 5–7세.",
+      "body": [
+        "그림책 속 토끼 치치가 되어 오로라 티 마술과 빙하 녹이기를 체험하는 90분간의 겨울 북극 탐험 티파티예요.",
+        "탐험가 치치와 북극 친구들이 들려주는 신비롭고 포근한 겨울 이야기를 그림책 《북극에 가면》과 함께 만나요.",
+        "그림책 스토리텔링 → 자연스럽게 배우는 영어 표현 → 북극 오로라 티타임으로 이어져요.",
+        "5–7세 대상이고, 수업은 부모님과 분리해서 진행돼요. 한 번으로 끝나는 모임이에요."
+      ],
+      "highlights": [
+        {
+          "label": "함께 읽는 그림책",
+          "value": "북극에 가면"
+        },
+        {
+          "label": "구성",
+          "value": "스토리텔링 · 영어 표현 · 북극 오로라 티타임"
+        },
+        {
+          "label": "대상",
+          "value": "5–7세 · 부모 분리 수업"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "0116",
+          "dates": [
+            {
+              "start": "2027-01-16T13:00",
+              "end": "2027-01-16T14:30",
+              "space": "매장 테이블"
+            }
+          ],
+          "capacity": 6,
+          "price": 45000,
+          "sheetSession": "1월16일_북극파티"
+        }
+      ],
+      "materials": true,
+      "nameLabel": "입금자 이름 (보호자)",
+      "applyFields": [
+        {
+          "id": "childName",
+          "label": "아이 이름",
+          "required": true,
+          "placeholder": "예) 김하늘"
+        },
+        {
+          "id": "childAge",
+          "label": "아이 나이",
+          "required": true,
+          "placeholder": "예) 6세 · 만 5세"
+        }
+      ],
+      "applyFieldsNote": "아이 이름과 나이는 활동 준비에 써요. 참가비는 아이 한 명당이에요. 아이가 여러 명이면 인원을 고르고 아이마다 적어 주세요.",
+      "applyCount": {
+        "label": "참가 아이 수",
+        "max": 3
+      },
+      "contact": "문의: 인스타그램 @daon_gulbang",
+      "sheetName": "나는 탐험가! 북극 파티",
+      "sheetMonths": [
+        "1월"
+      ]
+    },
+    {
+      "slug": "daon-newyear-tea-2701",
+      "kind": "moim",
+      "status": "open",
+      "title": "2027 신년다회 : 붉은 온기, 평온한 시작",
+      "short": "신년다회",
+      "oneLiner": "붉은 양의 해를 맞아 함께하는 새해 찻자리",
+      "tags": [
+        "음악·차"
+      ],
+      "audience": "성인 누구나",
+      "host": {
+        "name": "다온 글방",
+        "insta": "daon_gulbang",
+        "bio": "Tea+Book 페어링 제안자"
+      },
+      "poster": "daon_newyear_tea_jan2027.jpg",
+      "summary": "붉은 양의 해를 맞아 붉은 차의 온기로 새해를 여는 신년 다회. 2027년 1/17(일) 13:00–14:30 부천 원미동 비북스, 성인 누구나.",
+      "body": [
+        "붉은 양의 해를 맞이해 신년 다회를 진행해요.",
+        "붉은 차의 온기로 새해를 채우고, 마음을 평온하게 다독이는 시간이에요.",
+        "성인 누구나 오실 수 있고, 한 번으로 끝나는 모임이에요."
+      ],
+      "highlights": [
+        {
+          "label": "주제",
+          "value": "2027 붉은 양의 찻자리"
+        },
+        {
+          "label": "대상",
+          "value": "성인 누구나"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "0117",
+          "dates": [
+            {
+              "start": "2027-01-17T13:00",
+              "end": "2027-01-17T14:30",
+              "space": "매장 테이블"
+            }
+          ],
+          "capacity": 6,
+          "price": 35000,
+          "sheetSession": "1월17일_신년다회"
+        }
+      ],
+      "materials": true,
+      "contact": "문의: 인스타그램 @daon_gulbang",
+      "sheetName": "2027 신년다회",
+      "sheetMonths": [
+        "1월"
       ]
     }
   ],
