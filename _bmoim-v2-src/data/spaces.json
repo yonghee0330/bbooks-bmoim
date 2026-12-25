@@ -9,6 +9,15 @@
     "2026-12",
     "2027-01"
   ],
+  "annualPromo": {
+    "_readme": "대관 페이지 맨 위 배너. 마감일은 메인 저장소(bbooks) space-event/promo.js 에서 고침. 배너를 없애려면 이 묶음을 지움.",
+    "tag": "기간 한정 프로모션",
+    "title": "2027년 연간 대관, 비북스 전체를 회당 5만원에",
+    "desc": "한 해를 함께할 모임에게는 1회 2시간 정가 20만원의 4분의 1만 받아요.",
+    "button": "연간 대관 신청하기",
+    "href": "../../space-event/",
+    "script": "../../space-event/promo.js"
+  },
   "spaces": [
     {
       "id": "세미나실",
