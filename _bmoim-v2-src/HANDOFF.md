@@ -73,6 +73,7 @@ python3 _bmoim-v2-src/build.py --sheet
   - `intro`: 첫 화면 제목·소개, 좋은 점 3개(`perks`), 기본 제공 목록(`amenities`, 마지막 항목 '개인 노트북 지참 필요'), `amenitiesNote`
   - 공간별: `tagline`(큰 제목) · `desc`(사장님 소개) · `fits` · `suggest`(비북스의 제안) · `features` · `photos`(src·thumb·caption)
   - `billingNote`: 요금표·예약 화면에 나오는 올림 안내
+  - `annualPromo`: 맨 위 연간 대관 프로모션 배너 문구. **마감일은 메인 저장소 `bbooks/space-event/promo.js` 의 `UNTIL` 한 줄**에서 고침(연간 대관 페이지 기한도 함께 바뀜, 재빌드 불필요). 마감일 밤 12시(한국 시간)가 지나면 배너·기한 안내가 저절로 사라짐. `?now=2027-01-18` 로 미리 확인.
 - "이 공간에서 열린 비모임"은 `moims.json` 일정의 장소로 자동 생성.
 - 요금 계산(`assets/rent.js`): 30분 단위 선택, 요금은 1시간 단위 올림. 2시간 기준 요금(세미나실·매장 테이블 1인 5,000원)은 시간당 비례 + 최소 2시간. 종일권(`pricing.dayPass`)은 지금 쓰는 공간이 없음(1인실 전용이었음 — 1인실은 2026-12-19 대관 종료, `retiredSpaces`). 계단 50,000원/시간, 전체 100,000원/시간.
 - 사진 추가: `images/space/<slug>-n.jpg`(긴 변 1800px, EXIF 제거) + `images/space/thumb/`.

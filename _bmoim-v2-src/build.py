@@ -960,6 +960,16 @@ def build_space():
         f'{tiles}'
         '</div></section>')
 
+    # 맨 위: 연간 대관 프로모션 배너. 마감일은 메인 저장소 space-event/promo.js 한 곳에서 관리하고,
+    # 마감이 지나면(한국 시간) 그 스크립트가 배너를 켜지 않아 저절로 사라진다. 문구는 spaces.json 의 annualPromo.
+    ap = SPACES.get('annualPromo') or {}
+    promo_html = (
+        f'<a class="annual-promo" href="{esc(ap["href"])}" data-promo hidden>'
+        f'<span class="ap-copy"><span class="ap-tag">{esc(ap["tag"])} · <span data-promo-until></span>까지</span>'
+        f'<b class="ap-title">{esc(ap["title"])}</b><span class="ap-desc">{esc(ap["desc"])}</span></span>'
+        f'<span class="btn primary">{esc(ap["button"])}</span></a>\n'
+        f'  <script src="{esc(ap["script"])}"></script>') if ap else ''
+
     # 비북스에서 모이면 좋은 점 + 기본 제공
     perks = ''.join(f'<li><b>{esc(x["t"])}</b><span>{esc(x["d"])}</span></li>' for x in intro.get('perks', []))
     amen = ''.join(f'<li>{ICON["check"]}{esc(x)}</li>' for x in intro.get('amenities', []))
@@ -1044,6 +1054,7 @@ def build_space():
     space_opts = ''.join(f'<button type="button" class="pick" data-space-opt="{esc(sp["id"])}"><b>{esc(sp["name"])}</b><small>{esc(sp["priceText"])} · {sp["maxPeople"]}인</small></button>' for sp in spaces)
     body = f'''
 <main id="main" class="wrap space-page">
+  {promo_html}
   {hero_html}
 
   <nav class="space-jump" aria-label="공간 바로가기">{jump}</nav>
